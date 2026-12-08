@@ -943,6 +943,41 @@
   .ap-nombres li{padding:6px 0;border-bottom:1px solid #f0ebe1;break-inside:avoid}
   @media(max-width:760px){.ap-eq-grid{grid-template-columns:1fr}}
 
+  /* ---- Comentarios ---- */
+  .com{margin-top:36px;padding-top:8px;border-top:2px solid var(--borde)}
+  .com-intro{color:#4a443b;margin:0 0 14px}
+  .com-form{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:18px 20px;display:grid;gap:12px;margin-bottom:18px}
+  .com-fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .com-form label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:15px;color:#2e2a24}
+  .com-form label i{color:#b3261e;font-style:normal}
+  .com-form input,.com-form textarea,.com-mod input{font:inherit;font-size:16px;font-weight:400;padding:10px 12px;border:1.5px solid #cfc7b8;border-radius:8px;background:#fffdf9;color:#2e2a24;width:100%}
+  .com-form textarea{resize:vertical;min-height:110px}
+  .com-form input:focus,.com-form textarea:focus,.com-mod input:focus{outline:3px solid var(--acc-suave);border-color:var(--acc)}
+  .com-form [aria-invalid="true"]{border-color:#b3261e;background:#fff5f4}
+  .com-trampa{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .com-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .com-cuenta{font-size:13px;color:#6b6358}
+  .com-btn{background:var(--acc-osc);margin-top:0}
+  .com-btn:hover{background:#fff;color:var(--acc-osc);border-color:var(--acc-osc)}
+  .com-btn:disabled{opacity:.6;cursor:wait}
+  .com-msg{margin:0;min-height:1.2em;font-size:15px}
+  .com-msg.error{color:#b3261e;font-weight:600}
+  .com-msg.ok{color:#2f6b1f;font-weight:600}
+  .com-mod{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;background:#fff8e6;border:1px dashed #C9A227;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+  .com-mod label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+  #contenido .com-lista{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .com-lista li{background:#fff;border:1px solid var(--borde);border-left:5px solid var(--acc);border-radius:10px;padding:14px 18px}
+  .com-lista li.com-vacio{border-left-color:#cfc7b8;color:#6b6358}
+  .com-cab{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .com-cab b{color:var(--acc-osc)}
+  .com-cab span{font-size:13px;color:#6b6358}
+  .com-lista p{margin:0;white-space:pre-line;line-height:1.55;overflow-wrap:anywhere}
+  .com-borrar{margin-top:8px;background:#fff;border:1.5px solid #b3261e;color:#b3261e;border-radius:6px;padding:4px 12px;cursor:pointer;font-weight:600}
+  @media(max-width:600px){.com-fila{grid-template-columns:1fr}}
+
+  .prop-aviso{background:#eef3f8;border-left:6px solid #2e5d8a;border-radius:8px;padding:14px 18px;margin:6px 0 22px;color:#1f2a33;line-height:1.55}
+  .prop-aviso b{color:#1d3f61}
+  .prop-aviso a{color:#1d3f61;font-weight:700}
 </style>
 </head>
 <body>
@@ -978,7 +1013,8 @@
       </div>
     </div>
     <button data-tab="galeria">Galería</button>
-    <button data-tab="conclusiones">Conclusiones y directrices</button>
+    <button data-tab="conclusiones">Conclusiones</button>
+    <button data-tab="propuestas">Propuestas y directrices</button>
     <button data-tab="contacto">Equipo y contacto</button>
     <button class="menu-sitio" id="btn-menu" aria-expanded="false" aria-controls="panel-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menú</span></button>
   </div>
@@ -1325,7 +1361,7 @@ const TABS = {
     ];
     const disp0 = new Set((proy==="turismo" ? INDICE.filter(x=>x[0]!=="qfd").concat(INDICE_TUR_EXTRA) : INDICE).flatMap(([k,t,h])=>[k].concat((h||[]).map(x=>x[0]))));
     const disp = new Set([...disp0,"conclusiones"]);
-    const COMUNES = {politica:["sig||","Política y cláusulas ISO","Apartado común de la escuela"],conclusiones:["conclusiones||","Conclusiones y directrices","Lecciones para próximas PSE"]};
+    const COMUNES = {politica:["sig||","Política y cláusulas ISO","Apartado común de la escuela"],conclusiones:["propuestas||","Propuestas y directrices","Propuestas de Gestión de la Calidad"]};
     const titulo = k => COMUNES[k] ? COMUNES[k][1] : tituloSub(k);
     const go = k => COMUNES[k] ? COMUNES[k][0] : `detalle|${proy}|${k}`;
     const grupos = GR.map(([g,l,d,ks])=>[g,d,ks.filter(k=>disp.has(k)),l]).filter(x=>x[2].length);
@@ -1371,9 +1407,31 @@ const TABS = {
   conclusiones(){
     return `
       <span class="tag">Apartado común</span>
-      <h1 class="t">Conclusiones y directrices</h1>
+      <h1 class="t">Conclusiones</h1>
       ${voces()}
-      <h2>Propuestas para continuar el trabajo</h2>
+      <section class="com" id="comentarios" aria-labelledby="h-com">
+        <h2 id="h-com">Comentarios</h2>
+        <p class="com-intro">¿Participaste de la PSE o la conocés? Dejá tu opinión o tu conclusión. Para publicar es obligatorio escribir tu nombre y apellido: aparecen junto al comentario.</p>
+        <form class="com-form" id="com-form" novalidate>
+          <div class="com-fila">
+            <label><span class="com-l">Nombre <i aria-hidden="true">*</i></span><input name="nombre" id="com-nombre" required maxlength="40" autocomplete="given-name"></label>
+            <label><span class="com-l">Apellido <i aria-hidden="true">*</i></span><input name="apellido" id="com-apellido" required maxlength="40" autocomplete="family-name"></label>
+          </div>
+          <label><span class="com-l">Comentario <i aria-hidden="true">*</i></span><textarea name="texto" id="com-texto" required maxlength="1000" rows="4"></textarea></label>
+          <label class="com-trampa" aria-hidden="true">Web<input name="web" tabindex="-1" autocomplete="off"></label>
+          <div class="com-pie"><span class="com-cuenta" id="com-cuenta">0 / 1000</span><button type="submit" class="ver com-btn" id="com-btn">Publicar comentario</button></div>
+          <p class="com-msg" id="com-msg" role="status" aria-live="polite"></p>
+        </form>
+        <div id="com-mod"></div>
+        <ul class="com-lista" id="com-lista"><li class="com-vacio">Cargando comentarios…</li></ul>
+      </section>`;
+  },
+
+  propuestas(){
+    return `
+      <span class="tag">Gestión de la Calidad · Facultad de Ingeniería</span>
+      <h1 class="t">Propuestas y directrices</h1>
+      <div class="prop-aviso"><b>Propuestas de Gestión de la Calidad.</b> Las propuestas publicadas en esta sección fueron elaboradas en el marco de la asignatura Gestión de la Calidad, de la Facultad de Ingeniería, como líneas para continuar el trabajo con la escuela. Los aportes de Emprendedorismo e Innovación y de Métodos de Diseño están en la pestaña <a href="#" data-go="proyectos||">Aportes</a>.</div>
 
       <h3>Propuesta 1 — Cosmética: un laboratorio modular</h3>
       <p>Laboratorio modular que pueda montarse y desmontarse en áreas adecuadas dentro de la escuela. Los elementos propios de la elaboración cosmética quedarían almacenados en lugares establecidos, lo que evita daños en los equipos, pérdida de materiales y deterioro de las materias primas. Además, el módulo protege el espacio de trabajo y crea condiciones adecuadas para aplicar buenas prácticas de fabricación de cosméticos, con medidas de seguridad para quienes participan en la producción. Es una oportunidad para aplicar las herramientas de gestión de la calidad y para integrarse a la nueva ISO 9001:2026. También permite que otras cátedras aporten una visión ambiental y de higiene y seguridad.</p>
@@ -1897,7 +1955,7 @@ function cosInit(){
   cosPaint();
 }
 
-const COMUN = ["inicio","escuela","sig","proyectos","proyecto","metodo","conclusiones","aportes","emprende","contacto"];
+const COMUN = ["inicio","escuela","sig","proyectos","proyecto","metodo","conclusiones","propuestas","aportes","emprende","contacto"];
 let proy = "cosmetica", tab = "inicio", sub = null;
 
 /* Índice de documentación de cada proyecto: [clave, título, subítems opcionales] */
@@ -2381,10 +2439,95 @@ function render(){
   const fn = TABS[tab];
   const cont = document.getElementById("contenido");
   cont.innerHTML = tab==="galeria" ? `<h1 class="t">Galería</h1><p>Fotos del trabajo en la escuela y en el territorio.</p>`+TABS.galeria(P.cosmetica)+TABS.galeria(P.turismo) : (fn.length ? fn(p) : fn());
+  if(tab==="conclusiones") comInit();
   if(tab==="detalle" && sub==="proceso"){ simRun(); if(proy==="cosmetica") cosInit(); else { animInit(); turInit(); } }
   if(tab==="detalle" && proy==="turismo" && sub && sub!=="proceso") turSubInit();
   window.scrollTo(0,0);
 }
+
+/* ---------- Comentarios de Conclusiones (Netlify Functions: /api/comentarios) ---------- */
+const COM_API = "/api/comentarios";
+const COM_NOMBRE = /^[\p{L}][\p{L}\p{M}' .-]{1,39}$/u;
+let comClave = "";
+try { comClave = sessionStorage.getItem("com-clave") || ""; } catch(e) {}
+function comFecha(iso){
+  try { return new Date(iso).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"}); } catch(e){ return ""; }
+}
+function comPintar(lista){
+  const ul = document.getElementById("com-lista"); if(!ul) return;
+  ul.textContent = "";
+  if(!lista.length){ const li=document.createElement("li"); li.className="com-vacio"; li.textContent="Todavía no hay comentarios. ¡Sé la primera persona en comentar!"; ul.appendChild(li); return; }
+  const mod = location.hash==="#moderar" && comClave;
+  lista.slice().reverse().forEach(c=>{
+    const li=document.createElement("li"), cab=document.createElement("div"), b=document.createElement("b"), f=document.createElement("span"), t=document.createElement("p");
+    cab.className="com-cab"; b.textContent=`${c.nombre} ${c.apellido}`; f.textContent=comFecha(c.fecha); t.textContent=c.texto;
+    cab.append(b,f); li.append(cab,t);
+    if(mod){ const x=document.createElement("button"); x.type="button"; x.className="com-borrar"; x.textContent="Borrar"; x.onclick=()=>comBorrar(c.id,x); li.appendChild(x); }
+    ul.appendChild(li);
+  });
+}
+async function comCargar(){
+  const ul=document.getElementById("com-lista"); if(!ul) return;
+  try{
+    const r=await fetch(COM_API,{cache:"no-store"});
+    if(!r.ok) throw new Error(r.status);
+    comPintar((await r.json()).comentarios||[]);
+  }catch(e){
+    ul.textContent=""; const li=document.createElement("li"); li.className="com-vacio";
+    li.textContent="Los comentarios se muestran en el sitio publicado en Netlify. Si estás ahí, probá recargar la página en unos minutos.";
+    ul.appendChild(li);
+  }
+}
+function comMsg(t,tipo){ const m=document.getElementById("com-msg"); if(m){ m.textContent=t; m.className="com-msg "+(tipo||""); } }
+async function comBorrar(id,btn){
+  btn.disabled=true;
+  try{
+    const r=await fetch(COM_API+"?id="+encodeURIComponent(id),{method:"DELETE",headers:{"x-clave-moderacion":comClave}});
+    if(r.status===401){ comClave=""; try{sessionStorage.removeItem("com-clave");}catch(e){} comModerar(); comMsg("La clave de moderación no es correcta.","error"); return; }
+    if(!r.ok) throw new Error(r.status);
+    comCargar();
+  }catch(e){ btn.disabled=false; comMsg("No se pudo borrar el comentario.","error"); }
+}
+function comModerar(){
+  const box=document.getElementById("com-mod"); if(!box) return;
+  box.textContent="";
+  if(location.hash!=="#moderar") return;
+  box.className="com-mod";
+  if(comClave){ box.innerHTML='<span>Modo moderación activo: cada comentario tiene un botón «Borrar».</span>'; return; }
+  box.innerHTML='<label>Clave de moderación<input type="password" id="com-clave"></label><button type="button" class="ver com-btn" id="com-clave-ok">Entrar</button>';
+  document.getElementById("com-clave-ok").onclick=()=>{
+    comClave=document.getElementById("com-clave").value.trim();
+    try{ sessionStorage.setItem("com-clave",comClave); }catch(e){}
+    comModerar(); comCargar();
+  };
+}
+function comInit(){
+  const form=document.getElementById("com-form"); if(!form) return;
+  const txt=document.getElementById("com-texto"), cuenta=document.getElementById("com-cuenta"), btn=document.getElementById("com-btn");
+  txt.addEventListener("input",()=>{ cuenta.textContent=`${txt.value.length} / 1000`; });
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const d=Object.fromEntries(new FormData(form));
+    d.nombre=(d.nombre||"").trim().replace(/\s+/g," "); d.apellido=(d.apellido||"").trim().replace(/\s+/g," "); d.texto=(d.texto||"").trim();
+    form.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+    const mal=(id,t)=>{ const el=document.getElementById(id); el.setAttribute("aria-invalid","true"); el.focus(); comMsg(t,"error"); };
+    if(!COM_NOMBRE.test(d.nombre)) return mal("com-nombre","Escribí tu nombre (obligatorio, solo letras).");
+    if(!COM_NOMBRE.test(d.apellido)) return mal("com-apellido","Escribí tu apellido (obligatorio, solo letras).");
+    if(d.texto.length<3) return mal("com-texto","Escribí tu comentario.");
+    btn.disabled=true; comMsg("Publicando…");
+    try{
+      const r=await fetch(COM_API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});
+      const res=await r.json().catch(()=>({}));
+      if(!r.ok) throw new Error(res.error||"No se pudo publicar el comentario. Probá de nuevo.");
+      form.reset(); cuenta.textContent="0 / 1000"; comMsg("¡Gracias! Tu comentario ya está publicado.","ok");
+      comCargar();
+    }catch(err){
+      comMsg(err instanceof TypeError ? "No se pudo conectar. Los comentarios funcionan en el sitio publicado en Netlify." : err.message,"error");
+    }finally{ btn.disabled=false; }
+  });
+  comModerar(); comCargar();
+}
+window.addEventListener("hashchange",()=>{ if(document.getElementById("com-form")){ comModerar(); comCargar(); } });
 
 /* ---------- Navegación con fade rápido entre ventanas ---------- */
 let pend = null, navTimer = null;
@@ -3515,7 +3658,7 @@ render();
   const docs=(pr,items)=>items.map(([k,t,h])=>`<li><a href="#" data-go="${dg(pr,k)}">${t}</a>${h?`<ul>${h.map(([k2,t2])=>li(dg(pr,k2),t2)).join("")}</ul>`:""}</li>`).join("");
   panel.innerHTML=`<div class="pm-cab"><span>Menú</span><button type="button" class="pm-cerrar" aria-label="Cerrar menú">Cerrar ✕</button></div><div class="cols">
     <div class="c-sitio"><h3>El sitio</h3><ul>
-      ${li("inicio||","Inicio")}${li("escuela||","La Escuela")}<li><a href="#" data-go="proyectos||">Aportes</a><ul><li><span class="pm-fac">Facultad de Ingeniería</span></li>${li("detalle|turismo|","Gestión de la Calidad · Turismo")}${li("detalle|cosmetica|","Gestión de la Calidad · Cosmética")}${li("emprende||","Emprendedorismo e Innovación")}<li><span class="pm-fac">Facultad de Artes y Diseño</span></li>${li("aportes||","Métodos de Diseño")}</ul></li>${li("sig||","Sistema Integrado de Gestión")}${li("galeria||","Galería")}${li("conclusiones||","Conclusiones y directrices")}${li("contacto||","Equipo y contacto")}
+      ${li("inicio||","Inicio")}${li("escuela||","La Escuela")}<li><a href="#" data-go="proyectos||">Aportes</a><ul><li><span class="pm-fac">Facultad de Ingeniería</span></li>${li("detalle|turismo|","Gestión de la Calidad · Turismo")}${li("detalle|cosmetica|","Gestión de la Calidad · Cosmética")}${li("emprende||","Emprendedorismo e Innovación")}<li><span class="pm-fac">Facultad de Artes y Diseño</span></li>${li("aportes||","Métodos de Diseño")}</ul></li>${li("sig||","Sistema Integrado de Gestión")}${li("galeria||","Galería")}${li("conclusiones||","Conclusiones")}${li("propuestas||","Propuestas y directrices")}${li("contacto||","Equipo y contacto")}
     </ul></div>
     <div class="c-cos"><h3>Gestión de la Calidad · Cosmética Natural de Jarilla</h3><ul>
       ${li("detalle|cosmetica|","Descripción del proyecto","principal")}${docs("cosmetica",INDICE)}
