@@ -823,6 +823,47 @@
   .gal-tit.cos{--m1:#55702A;--m2:#C23B26;--m3:#B8730F;--m4:#2B5F8A;color:#3E5420}
   .gal-tit.tur{--m1:#B8730F;--m2:#C23B26;--m3:#55702A;--m4:#2B5F8A;color:#7E4E08}
   /* ---- Aportes interdisciplinarios (FAD) ---- */
+  .dz{scroll-margin-top:90px;--dz:#8A5A2B;--dz-s:#f6efe4;--dz-o:#5c3a17}
+  .dz h2{margin:34px 0 12px}
+  .dz p{line-height:1.6;color:#2f2a24}
+  .dz-eti{display:block;font:700 14px Archivo,Arial,sans-serif;color:var(--dz);margin-bottom:6px}
+  .dz-pitch{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;background:var(--dz-s);border-radius:14px;padding:24px 26px;margin:4px 0 10px}
+  .dz-pitch p{margin:0 0 10px}
+  .dz-preg{font:750 clamp(21px,2.4vw,26px)/1.25 Archivo,Arial,sans-serif;font-stretch:108%;color:var(--dz-o)}
+  #contenido .dz-cifras{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+  .dz-cifras li{background:#fff;border-radius:10px;padding:12px 14px}
+  .dz-cifras b{display:block;font:800 26px/1.1 Archivo,Arial,sans-serif;color:var(--dz)}
+  .dz-cifras span{font-size:14px;color:#554f45;line-height:1.35}
+  .dz-dos{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+  .dz-dos > p{margin:0}
+  .dz-prods{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+  .dz-prods span,.dz-palabras span{background:#fff;border:1.5px solid var(--dz);color:var(--dz-o);border-radius:20px;padding:6px 14px;font-weight:700}
+  .dz-panel{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--dz);border-radius:10px;padding:14px 16px}
+  .dz-panel p{margin:10px 0 0;font-size:15px}
+  #contenido .dz-check{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .dz-check li{padding-left:22px;position:relative}.dz-check li::before{content:"";position:absolute;left:2px;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--dz)}
+  .dz-contraste{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:16px 0 10px;border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+  .dz-contraste > div{padding:16px 18px;background:#fff}.dz-contraste > div + div{background:var(--dz-s);border-left:1px solid var(--borde)}
+  .dz-contraste p{margin:0}
+  .dz-meta{border-left:4px solid var(--dz);padding:4px 0 4px 14px;margin:14px 0}
+  .dz-perfiles,.dz-matriz,.dz-caminos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 12px}
+  .dz-perfiles > div,.dz-matriz > div,.dz-caminos > div{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:14px 16px}
+  .dz-perfiles b,.dz-matriz b,.dz-caminos b{display:block;color:var(--dz-o);font-size:17px}
+  .dz-perfiles p,.dz-matriz p,.dz-caminos p{margin:4px 0 0;font-size:15px;line-height:1.5}
+  .dz-ini{display:inline-block;width:38px;height:38px;border-radius:50%;background:var(--dz);color:#fff;font:800 17px/38px Archivo,Arial,sans-serif;text-align:center;margin-bottom:8px}
+  .dz-matriz > div{border-top:4px solid var(--dz)}
+  .dz-frase{font:750 20px/1.3 Archivo,Arial,sans-serif;color:var(--dz-o);text-align:center;margin:6px 0 22px}
+  .dz-giro{background:var(--dz-s);border-radius:10px;padding:14px 16px}.dz-giro p{margin:0}
+  .dz-causas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0}
+  .dz-causas span{background:#fff;border:1px dashed var(--dz);border-radius:8px;padding:10px 12px;font-weight:700;color:var(--dz-o);font-size:15px}
+  .dz-banda{background:var(--dz-o);color:#f8efe2;border-radius:12px;padding:20px 24px;font:750 clamp(18px,2vw,22px)/1.35 Archivo,Arial,sans-serif}
+  .dz-cita{margin:0;font:750 clamp(20px,2.2vw,24px)/1.3 Archivo,Arial,sans-serif;color:var(--dz-o);border-left:5px solid var(--dz);padding:6px 0 6px 18px}
+  .dz-palabras{display:flex;flex-wrap:wrap;gap:8px}
+  .dz-aviso{background:#fff8e6;border-left:4px solid #C9A227;border-radius:6px;padding:10px 14px;color:#4a3d12}
+  .dz-cierre{background:var(--dz-s);border-radius:12px;padding:18px 22px;margin:22px 0 34px}.dz-cierre p{margin:0;font-size:17px}
+  .ap-saltos{margin:-6px 0 22px;font-weight:700}.ap-saltos a{color:var(--acc-osc)}
+  h2.ap-mat{margin:8px 0 12px}
+  @media(max-width:760px){.dz-pitch,.dz-dos,.dz-contraste,.dz-perfiles,.dz-matriz,.dz-caminos{grid-template-columns:1fr}.dz-causas{grid-template-columns:1fr 1fr}.dz-contraste > div + div{border-left:0;border-top:1px solid var(--borde)}}
   .ap-intro{font-size:18px;line-height:1.6;color:#3a352d;margin:0 0 18px}
   #contenido .ap-pasos{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:ap}
   .ap-pasos li{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:34px 1fr;gap:2px 12px;align-items:start}
@@ -1519,7 +1560,103 @@ const TABS = {
       <span class="tag fad-tag">Facultad de Artes y Diseño · Métodos de Diseño</span>
       <h1 class="t">Aportes de Métodos de Diseño</h1>
       <p class="ap-intro">Estudiantes de la asignatura Métodos de Diseño, de la Facultad de Artes y Diseño (FAD) de la UNCuyo, trabajaron junto al proyecto de Cosmética Natural en la identidad visual de los productos de la escuela. El material está organizado en tres carpetas que muestran el recorrido del diseño: de las primeras ideas dibujadas a mano hasta la simulación del producto terminado.</p>
+      <p class="ap-saltos"><a href="#ap-historia" class="ap-ir">El proceso de diseño</a> · <a href="#ap-bocetos" class="ap-ir">El material</a></p>
 
+      <section class="dz" id="ap-historia">
+        <div class="dz-pitch">
+          <div class="dz-pitch-txt">
+            <span class="dz-eti">Introducción</span>
+            <p class="dz-preg">Productos 100% naturales, hechos por los propios chicos de la escuela</p>
+            <p>En San José, Lavalle, chicos de entre 13 y 17 años forman parte de un proyecto académico de producción de cosmética natural a base de plantas autóctonas. Sus productos, sin embargo, carecen de identidad visual. Dentro de esta Práctica Social Educativa, nos encargamos de diseñar las etiquetas para la variedad de productos que ofrece la escuela.</p>
+            <p>El trabajo tuvo que adaptarse a limitantes tecnológicas, económicas, de transporte y de tiempo para asistir al colegio. A continuación, el proceso completo: del recorrido por el territorio a la propuesta de etiquetas.</p>
+          </div>
+          <ul class="dz-cifras">
+            <li><b>5</b><span>visitas al territorio</span></li>
+            <li><b>4</b><span>productos: jabones, repelente, shampoo y ungüento</span></li>
+            <li><b>3</b><span>perfiles de usuario</span></li>
+            <li><b>may–nov</b><span>planificado en un diagrama de Gantt</span></li>
+          </ul>
+        </div>
+
+        <h2>El desafío</h2>
+        <div class="dz-dos">
+          <p>Los productos de cosmética de la escuela tienen un gran problema: la falta de una etiqueta que ayude a identificarlos. Nuestro desafío fue desarrollar una propuesta gráfica que unifique la presentación de los productos, facilite su reconocimiento y refleje la identidad de la escuela y su vínculo con el entorno natural de Lavalle.</p>
+          <div class="dz-prods"><span>Jabones</span><span>Repelente</span><span>Shampoo</span><span>Ungüento</span></div>
+        </div>
+
+        <h2>Conocer el territorio</h2>
+        <div class="dz-dos">
+          <div>
+            <p>San José queda lejos del Gran Mendoza: el colectivo local pasa dos veces por semana, la señal de internet va y viene y los chicos viven en la escuela semana por medio.</p>
+            <p>Para entender el lugar no nos quedamos con lo que imaginábamos. Encontramos una comunidad muy unida, rodeada de jarilla, algarrobo y chañar, y llena de oficios: cuero, lana, cerámica y cosmética natural. Hay mucho saber, pero casi nadie lo ve.</p>
+          </div>
+          <div class="dz-panel">
+            <span class="dz-eti">Cómo lo recorrimos</span>
+            <ul class="dz-check"><li>5 visitas a la escuela y al paraje</li><li>Un mapa del lugar hecho por los alumnos</li><li>Análisis del territorio</li><li>Diario de campo</li></ul>
+          </div>
+        </div>
+        <div class="dz-contraste">
+          <div><span class="dz-eti">Desde afuera</span><p>Los profesores nos hablaban con orgullo de un territorio protegido y de una cultura huarpe que hay que preservar.</p></div>
+          <div><span class="dz-eti">Desde adentro</span><p>Los chicos nos contaron que están aburridos de la rutina y que no piensan seguir los oficios de sus familias. Algunos sienten vergüenza de ser descendientes de pueblos originarios.</p></div>
+        </div>
+        <p class="dz-meta"><b>Objetivo de cambio:</b> que los chicos vuelvan a apropiarse de sus saberes, usando como excusa lo que ya hacen, que es la cosmética con plantas nativas.</p>
+
+        <h2>¿Para quién diseñamos?</h2>
+        <p>Con un análisis de segmentación y buyer personas llegamos a tres perfiles compatibles.</p>
+        <div class="dz-perfiles">
+          <div><span class="dz-ini">G</span><b>Gastón, 14 años</b><p>Alumno de segundo año. Vive enfrente de la escuela, dibuja, le gusta la tecnología y ayuda a hacer los productos.</p></div>
+          <div><span class="dz-ini">P</span><b>Profesora de matemática, 36 años</b><p>Vincula sus clases con el proyecto y quiere que los chicos puedan elegir su futuro.</p></div>
+          <div><span class="dz-ini">V</span><b>Valentina, 38 años</b><p>Del Gran Mendoza, del otro lado del mostrador. Recorre ferias sustentables, desconfía del greenwashing y quiere saber quién hizo lo que compra.</p></div>
+        </div>
+        <p class="dz-frase">El desafío es conectar a Gastón con Valentina.</p>
+        <p>También queríamos entender qué sienten los chicos. Con la matriz de identidad lo resumimos así:</p>
+        <div class="dz-matriz">
+          <div><b>Cabeza</b><p>Un conocimiento enorme sobre las plantas y los oficios de sus familias.</p></div>
+          <div><b>Corazón</b><p>Ganas de conocer la universidad, pero también miedo y la idea de que no van a poder.</p></div>
+          <div><b>Cuerpo</b><p>Ropa cómoda, mucho trabajo en grupo y una vida al ritmo de la escuela.</p></div>
+        </div>
+        <p>El panel de usuario y la matriz de consumo confirmaron algo clave: les gusta trabajar con las manos, como en los jabones o la señalética de madera. Ahí había una puerta para entrar.</p>
+
+        <h2>El problema de diseño</h2>
+        <div class="dz-dos">
+          <p>Aplicamos la etnografía de guerrilla: observar en el lugar y charlar de manera informal con alumnos, docentes, celadores y vecinos. Vimos cómo hacen los ungüentos de jarilla, los jabones, los tejidos y la cerámica, y cómo venden: en las ferias a las que pueden llegar y por WhatsApp.</p>
+          <div class="dz-giro"><span class="dz-eti">El giro</span><p>El problema no es hacer el producto, sino presentarlo y venderlo. No tienen envases adecuados (a veces se les terminan y tienen que dejar de producir) ni una identidad visual.</p></div>
+        </div>
+        <p>Detectamos muchos problemas: turismo, salud mental, conexión, futuro. Elegimos uno concreto: las etiquetas de los productos de cosmética natural. Con la espina de pez buscamos sus causas:</p>
+        <div class="dz-causas"><span>No tienen imprenta ni moldes</span><span>Casi no acceden a insumos</span><span>El lugar es lejano</span><span>No hay una identidad definida</span></div>
+        <p class="dz-meta"><b>La raíz, con los 5 porqués:</b> la escuela prioriza, con razón, preservar su cultura, pero eso dejó afuera el conocimiento técnico para sostener sus productos.</p>
+        <div class="dz-banda">Diseñar etiquetas sustentables, fáciles de colocar y hechas con los recursos del lugar, que los mismos chicos puedan producir.</div>
+
+        <h2>Referentes y rumbo</h2>
+        <div class="dz-dos">
+          <div>
+            <p>Antes de diseñar miramos a quienes ya recorrieron este camino: Valca y Finca Biodinámica Cosmos, marcas mendocinas que empezaron como recetas caseras y hoy venden cosmética natural. Con un morfograma comparamos sus formas, ingredientes y propuestas.</p>
+            <p>La lección más fuerte vino de la teoría del actor-red, de Bruno Latour. Un desodorante natural de Cosmos tiene ingredientes simples y transparentes, pero viene en un pote de plástico industrial: el envase contradice lo que el producto dice ser. Por eso buscamos que la etiqueta se resuelva en la propia escuela, con un mismo discurso desde la producción hasta el envasado.</p>
+          </div>
+          <p class="dz-cita">El desafío no es hacer un envase más lindo, sino uno coherente con lo que cuenta.</p>
+        </div>
+
+        <h2>La propuesta</h2>
+        <div class="dz-dos">
+          <p>Con el programa de diseño definimos la solución: un sistema de etiquetas que contenga, proteja e identifique el producto, para familiares, gente de San José, turistas y público de ferias, con requerimientos necesarios y deseables. El enfoque es estético y conceptual: que la etiqueta cuente, a primera vista, que esa crema la hicieron chicos de Lavalle con plantas de su tierra.</p>
+          <div class="dz-panel">
+            <span class="dz-eti">Cuatro palabras guían el diseño</span>
+            <div class="dz-palabras"><span>artesanal</span><span>natural</span><span>casera</span><span>autóctona</span></div>
+            <p>Texturas hechas a mano, tonos tierra, fibras vegetales y materiales de la zona, como la arcilla y la madera.</p>
+          </div>
+        </div>
+        <p>Para llevarlo a la realidad planteamos tres caminos, que se presentaron a la escuela para elegir el más viable:</p>
+        <div class="dz-caminos">
+          <div><b>100% artesanal</b><p>Todo hecho a mano en la escuela.</p></div>
+          <div><b>Mixto</b><p>Etiqueta industrial y el resto hecho a mano.</p></div>
+          <div><b>Más industrial</b><p>Con fines pedagógicos.</p></div>
+        </div>
+        <p class="dz-aviso">Por temas de tiempo y organización, no llegamos a brindar una solución concreta al problema de diseño planteado.</p>
+
+        <div class="dz-cierre"><span class="dz-eti">Conclusión</span><p>Logramos introducirnos, aprender sobre nuestro territorio y comprender cómo es abordar un problema de diseño real, fuera de los trabajos prácticos, aplicando herramientas, conocimientos y técnicas de las distintas cátedras de la carrera.</p></div>
+      </section>
+
+      <h2 class="ap-mat">El material: de los bocetos al mockup</h2>
       <ol class="ap-pasos">
         <li><a href="#ap-bocetos" class="ap-ir">Bocetos</a><span>Ideas iniciales a mano: forma de la etiqueta, motivo floral y tipografía.</span></li>
         <li><a href="#ap-etiquetas" class="ap-ir">Etiquetas</a><span>Diseños digitales para el ungüento y el repelente.</span></li>
