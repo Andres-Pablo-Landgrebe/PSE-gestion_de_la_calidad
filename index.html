@@ -214,6 +214,13 @@
   .tr-hero-etq{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:3px 12px;font-size:14px;font-weight:700}
   .tr-hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:12px 0 10px;color:#fff}
   .tr-hero p{font-size:19px;margin:0;max-width:520px;color:#e3f3f1}
+  .tr-video-ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:center;margin-top:6px}
+  .tr-video-ancho p{line-height:1.65;margin:0 0 12px}
+  .tr-video-ancho figure{margin:0;background:#fff;border:1px solid var(--borde);border-radius:14px;padding:10px}
+  .tr-video-ancho video{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;background:#111;object-fit:contain}
+  .tr-video-ancho figcaption{font-size:14px;color:#554f45;padding:8px 4px 2px}
+  .tr-video-ancho figcaption b{display:block;color:#1f5f5b;font-size:15px}
+  @media(max-width:800px){.tr-video-ancho{grid-template-columns:1fr}}
   .tr-frase{background:#1f5f5b;color:#e3f3f1;border-radius:12px;padding:22px 26px;margin:18px 0 6px}
   .tr-frase p{margin:0;font:800 clamp(22px,2.8vw,30px)/1.25 Archivo,Arial,sans-serif;font-stretch:108%}
   .tr-frase span{display:block;margin-top:8px;font-size:15px;color:#bfe3df}
@@ -2359,6 +2366,17 @@ const TABS = {
           ${ft("mapa_circuito","Cartel de madera con el mapa del circuito")}
           ${ft("sendero","Visitantes recorriendo el sendero bordeado de piedras blancas")}
           ${ft("flor_jarilla","Jarilla en flor")}
+        </div>
+        <h3 class="tr-h3">El circuito contado por sus guías</h3>
+        <div class="tr-video-ancho">
+          <div>
+            <p>Este video lo hicieron los alumnos de 5.º año desde la cátedra de Turismo. Recorre el paraje como lo hacen ellos cuando reciben visitantes: la escuela, el Circuito Renacer, la capilla, la antigua estación del tren y el museo.</p>
+            <p>Detrás hay mucho trabajo: elegir qué mostrar, ordenar el recorrido y prepararse para hablar frente a otros. Presentar el circuito les pidió animarse a la oratoria y contar con sus propias palabras el lugar donde viven.</p>
+          </div>
+          <figure>
+            <video controls preload="none" playsinline poster="img/web/trabajo_poster_circuito.jpg"><source src="videos/circuito_renacer.mp4" type="video/mp4">Tu navegador no puede reproducir este video.</video>
+            <figcaption><b>El Circuito Renacer</b>Video de los alumnos de 5.º año · Turismo.</figcaption>
+          </figure>
         </div>
       </section>
 
