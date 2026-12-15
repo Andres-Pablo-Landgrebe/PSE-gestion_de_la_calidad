@@ -1306,7 +1306,7 @@
         <span class="dd-grupo">Facultad de Artes y Diseño</span>
         <button role="menuitem" data-go="aportes||">Métodos de Diseño</button>
         <span class="dd-grupo">Hospital Universitario</span>
-        <button role="menuitem" data-go="salud||">Salud Mental</button>
+        <button role="menuitem" data-go="salud||">Bienestar emocional</button>
       </div>
     </div>
     <button data-tab="galeria">Galería</button>
@@ -1497,76 +1497,9 @@ const TABS = {
       <div class="contexto">
         <p>La propuesta vincula a estudiantes de la UNCuyo con alumnos de la escuela para fortalecer la identidad local, el cuidado del territorio y la proyección socioeconómica de los jóvenes, en una comunidad alejada de la zona urbana, sin transporte público regular y con oferta educativa y laboral limitada.</p>
         <h2>Objetivo general</h2>
-        <p>Lograr un espacio para sembrar propósito de vida entre estudiantes y docentes, potenciando comportamientos y competencias para emprender e innovar en los procesos educativos, culturales y ambientales.</p>
-        <h2>Diagnóstico de situación</h2>
-        <ul><li>La comunidad de San José está lejos de la zona urbana, sin transporte público regular.</li><li>Faltan oferta educativa y oportunidades laborales; la mayoría de los alumnos son hijos de puesteros que viven lejos de la escuela.</li><li>Los jóvenes necesitan apoyo en salud emocional y mental. Los docentes trabajan estos temas, pero algunos exceden su formación.</li><li>Los proyectos existentes (turismo y cosmética) tienen potencial, pero necesitan innovación de procesos, control de calidad y comunicación visual.</li></ul>
+        <p>Contribuir a la consolidación del propósito de vida entre estudiantes y docentes, potenciando comportamientos y competencias para emprender e innovar en los procesos educativos, culturales y ambientales.</p>
+        
       </div>`;
-  },
-
-  proyecto(){
-    return `
-      <span class="tag">Apartado común</span>
-      <h1 class="t">El Proyecto / Marco institucional</h1>
-      <h2>Diagnóstico de situación</h2>
-      <ul>
-        <li>La comunidad de San José está lejos de la zona urbana, sin transporte público regular.</li>
-        <li>Faltan oferta educativa y oportunidades laborales; la mayoría de los alumnos son hijos de puesteros que viven lejos de la escuela.</li>
-        <li>Los jóvenes necesitan apoyo en salud emocional y mental. Los docentes trabajan estos temas, pero algunos exceden su formación.</li>
-        <li>Los proyectos existentes (turismo y cosmética) tienen potencial, pero necesitan innovación de procesos, control de calidad y comunicación visual.</li>
-      </ul>
-      <h2>Objetivo general</h2>
-      <p>Lograr un espacio para sembrar propósito de vida entre estudiantes y docentes, potenciando comportamientos y competencias para emprender e innovar en los procesos educativos, culturales y ambientales.</p>
-      <h2>Objetivos específicos</h2>
-      <ul>
-        <li>Investigar y reconocer los recursos naturales del territorio huarpe (flora, fauna y plantas medicinales).</li>
-        <li>Recuperar y fortalecer saberes ancestrales sobre el cuidado de la salud y el uso de plantas.</li>
-        <li>Desarrollar capacidades científicas, técnicas y creativas para elaborar productos.</li>
-        <li>Promover la identidad cultural, la educación ambiental y el desarrollo sustentable.</li>
-        <li>Fortalecer los vínculos entre la UNCuyo, la escuela, la municipalidad y la comunidad.</li>
-        <li>Promover el derecho a la salud integral de los adolescentes y ofrecer espacios de salud mental a docentes y cuidadores.</li>
-      </ul>
-      <h2>Espacios curriculares que participan</h2>
-      <table>
-        <tr><th>Espacio curricular</th><th>Facultad</th><th>Estudiantes aprox.</th></tr>
-        <tr><td>Robótica II</td><td>Ingeniería</td><td>10</td></tr>
-        <tr><td>Gestión de la Calidad</td><td>Ingeniería</td><td>–</td></tr>
-        <tr><td>Emprendedorismo e innovación</td><td>Ingeniería</td><td>4</td></tr>
-        <tr><td>Comercialización</td><td>Ingeniería</td><td>4</td></tr>
-        <tr><td>Química Orgánica</td><td>Ingeniería</td><td>–</td></tr>
-        <tr><td>Métodos de Diseño</td><td>Artes y Diseño</td><td>4</td></tr>
-        <tr><td>Diseño Gráfico II</td><td>Artes y Diseño</td><td>4</td></tr>
-      </table>
-      <h2>Cronograma general 2026</h2>
-      <table>
-        <tr><th>Mes</th><th>Hito</th></tr>
-        <tr><td>Marzo</td><td>Reunión de apertura y mapeo participativo del territorio</td></tr>
-        <tr><td>Abril</td><td>Recorrido y relatos de referentes de la comunidad</td></tr>
-        <tr><td>Mayo-junio</td><td>Preparación de productos y capacitaciones</td></tr>
-        <tr><td>Julio-agosto</td><td>Identidad visual, etiquetas y narrativas</td></tr>
-        <tr><td>Setiembre</td><td>Charlas de salud y conservación del ecosistema</td></tr>
-        <tr><td>Octubre</td><td>Producción de lotes pequeños y evaluación de calidad</td></tr>
-        <tr><td>Noviembre</td><td>Feria y muestra de resultados en la escuela</td></tr>
-      </table>
-      <h2>Documentación obligatoria</h2>
-      <ul class="docs">
-        <li>Proyecto Socio Educativo aprobado (PDF) <span class="nota">(pendiente de cargar)</span></li>
-        <li>Nota de elevación, carta de intención y aval de la unidad académica <span class="nota">(firmados, ver registro)</span></li>
-        <li>Convenios o cartas de intención de la Escuela y de la Municipalidad de Lavalle</li>
-      </ul>`;
-  },
-
-  especifico(p){
-    const esCos = p.nombre.startsWith("Cosmética");
-    return `
-      <span class="tag">${esCos ? "Proyecto A" : "Proyecto B"}</span>
-      <h1 class="t">${p.nombre}</h1>
-      <p class="lead">${p.subtitulo}</p>
-      <h2>Diagnóstico y requisito</h2>
-      <p>${p.diagnostico}</p>
-      <h2>${esCos ? "Proceso de elaboración" : "Diseño del recorrido"}</h2>
-      <ol>${p.proceso.map(s=>`<li>${s}</li>`).join("")}</ol>
-      <h2>Documentación específica</h2>
-      <ul class="docs">${p.docs.map(d=>`<li>${d}</li>`).join("")}</ul>`;
   },
 
   galeria(p){
@@ -1681,7 +1614,7 @@ const TABS = {
         <iframe src="https://www.google.com/maps?q=Escuela+Raices+Huarpes+San+Jose+Lavalle+Mendoza&t=k&z=15&output=embed" loading="lazy" title="Mapa satelital de la Escuela Raíces Huarpes"></iframe>
       </div>
       <div class="dos-col">
-        <section class="desafio"><h2>Contexto y desafíos</h2><p>La comunidad enfrenta una alta vulnerabilidad rural. Entre los jóvenes hay caminos distintos: muchos no quieren continuar con los oficios tradicionales de sus padres, y otros sí quieren seguirlos y ser parte activa de su comunidad. El desafío es que los dos caminos sean posibles, con alternativas socioeconómicas en el propio territorio que les den libertad y propósito.</p></section>
+        <section class="desafio"><h2>Contexto y desafíos</h2><p>La comunidad enfrenta una alta vulnerabilidad rural. Entre los jóvenes hay caminos distintos: algunos no quieren continuar con los oficios tradicionales de sus padres, mientras que otros sí quieren seguirlos y ser parte activa de su comunidad. El desafío es que los dos caminos sean posibles, con alternativas socioeconómicas en el propio territorio que les den libertad y propósito.</p></section>
         <section class="respuesta"><h2>Cómo responde el proyecto</h2><p>Un trabajo de ida y vuelta, con la escuela y la comunidad como protagonistas: ellas ponen los saberes, el territorio y sus propios proyectos; la UNCuyo suma herramientas de calidad, diseño y emprendimiento; y la Municipalidad y el Hospital Universitario acompañan el bienestar de la comunidad.</p></section>
       </div>`;
   },
@@ -1742,7 +1675,7 @@ const TABS = {
     <div class="split uno">
       <section class="half hu" aria-labelledby="h-hu">
         ${icoHu}
-        <span class="etq">Salud Mental</span>
+        <span class="etq">Bienestar emocional</span>
         <h2 id="h-hu">Escucha y acompañamiento en la escuela</h2>
         <p>Charla-taller sobre proyecto de vida con los estudiantes de 5.º año y un encuentro con las docentes para cuidar a quienes cuidan.</p>
         <button class="ver" data-go="salud||">Ver Más <span class="flecha">→</span></button>
@@ -1793,23 +1726,6 @@ const TABS = {
       </div>
       <h2>Documentación del sistema: ciclo PDCA</h2>
       <p class="pdca-intro">La documentación sigue el ciclo de mejora continua de la norma: planificar, hacer, verificar y actuar.</p><div class="tablero pdca">${grupos.map(([g,d,ks,l])=>`<div class="col-t"><div class="pdca-cab"><span class="pdca-l">${l}</span><div><h3>${g}</h3><p>${d}</p></div></div>${ks.map(k=>`<a href="#" class="doc-c${COMUNES[k]?" comun":""}" data-go="${go(k)}"><b>${titulo(k)}</b>${COMUNES[k]?`<small>${COMUNES[k][2]}</small>`:(META.cod[k]?`<small>${META.cod[k]}</small>`:"")}</a>`).join("")}</div>`).join("")}</div><p class="pdca-vuelta">↻ Lo aprendido al actuar vuelve a la planificación del ciclo siguiente.</p>`;
-  },
-
-  metodo(){
-    return `
-      <span class="tag">Apartado común</span>
-      <h1 class="t">Metodología y Herramientas</h1>
-      <p>Ambos proyectos aplican las mismas herramientas de gestión, adaptadas a una escuela con pocos recursos.</p>
-      <table>
-        <tr><th>Herramienta</th><th>Uso en la PSE</th></tr>
-        <tr><td>Mapa de procesos</td><td>Define los procesos y su secuencia</td></tr>
-        <tr><td>Entradas y salidas (SIPOC)</td><td>Identifica proveedores, entradas, salidas y clientes</td></tr>
-        <tr><td>Matriz FODA y de riesgos</td><td>Analiza el contexto y las amenazas</td></tr>
-        <tr><td>Costos de calidad</td><td>Clasifica prevención, evaluación y fallos</td></tr>
-        <tr><td>QFD</td><td>Relaciona requisitos del cliente con características técnicas</td></tr>
-        <tr><td>Plan de control</td><td>Define parámetros, método, responsable y reacción</td></tr>
-        <tr><td>Matriz de requisitos legales</td><td>Identifica la normativa aplicable y su verificación</td></tr>
-      </table>`;
   },
 
   conclusiones(){
@@ -2421,7 +2337,7 @@ const TABS = {
         <h3 class="tr-h3">El circuito contado por sus guías</h3>
         <div class="tr-video-ancho">
           <div>
-            <p>Este video lo hicieron los alumnos de 5.º año desde la cátedra de Turismo. Recorre el paraje como lo hacen ellos cuando reciben visitantes: la escuela, el Circuito Renacer, la capilla, la antigua estación del tren y el museo.</p>
+            <p>Este video lo hicieron los alumnos de 5.º año desde la cátedra de Turismo, con el profesor Fernando Rajido. Recorre el paraje como lo hacen ellos cuando reciben visitantes: la escuela, el Circuito Renacer, la capilla, la antigua estación del tren y el museo.</p>
             <p>Detrás hay mucho trabajo: elegir qué mostrar, ordenar el recorrido y prepararse para hablar frente a otros. Presentar el circuito les pidió animarse a la oratoria y contar con sus propias palabras el lugar donde viven.</p>
           </div>
           <figure>
@@ -2446,7 +2362,7 @@ const TABS = {
         </div>
       </section>
 
-      <div class="tr-creditos"><b>Somos Raíces Huarpes</b><span>Profesoras Fanny Villegas, Mariana Lescano y Andrea De Versi · Directora Alejandra Soria</span></div>`;
+      <div class="tr-creditos"><b>Somos Raíces Huarpes</b><span>Docentes Fanny Villegas, Mariana Lescano, Andrea De Versi y Fernando Rajido · Directora Alejandra Soria</span></div>`;
   },
   salud(){
     const corazon = `<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 70C20 56 8 44 8 28 8 17 16 9 26 9c6 0 11 3 14 8 3-5 8-8 14-8 10 0 18 8 18 19 0 16-12 28-32 42z" fill="#fff"/></svg>`;
@@ -2454,7 +2370,7 @@ const TABS = {
     return `
       <div class="hu-hero">${corazon}
         <span class="tr-hero-etq">Hospital Universitario · UNCuyo</span>
-        <h1>Salud mental en la escuela</h1>
+        <h1>Bienestar emocional en la escuela</h1>
         <p>Espacios de escucha y acompañamiento para los estudiantes y las docentes de la Escuela Raíces Huarpes.</p>
       </div>
       <p class="esc-intro">El equipo de Salud Mental del Hospital Universitario se sumó a la PSE con tres instancias de trabajo. Cada una se pensó para un actor distinto de la comunidad educativa: primero para conocer el lugar, después con los estudiantes y por último con las docentes.</p>
@@ -2503,7 +2419,7 @@ const TABS = {
       <p class="eq-intro">La propuesta reúne a la Escuela Raíces Huarpes, la Municipalidad de Lavalle, el Hospital Universitario y las Facultades de Ingeniería y de Artes y Diseño de la UNCuyo. Participan estudiantes y docentes de Ingeniería Industrial (Gestión de la Calidad y Comercialización), Ingeniería Mecatrónica (Emprendedorismo e Innovación) y Artes y Diseño (Métodos de Diseño).</p>
       <section class="eq-bloque"><h2>Instituciones</h2><div class="eq-grid">
         ${card("","Facultad de Ingeniería","UNCuyo",[["Mónica García Tello","Equipo coordinador · Comunicación","monica.garcia.tello@ingenieria.uncuyo.edu.ar"],["Alejandra Somonte","Equipo coordinador · Administración","alesomonte@gmail.com"],["Ing. Leticia Simoncini","Docente · Gestión de la Calidad","leticia.simoncini@ingenieria.uncuyo.edu.ar"]])}
-        ${card("esc","Escuela Raíces Huarpes","Escuela Albergue N° 4-207",[["Alejandra Soria","Directora"],["Fanny Evangelina Villegas","Docente","fanu76@gmail.com"],["Mariana Sonia Lescano","Docente","marianalescano72@gmail.com"],["Andrea De Versi","Docente","amdeversi@mendoza.edu.ar"]])}
+        ${card("esc","Escuela Raíces Huarpes","Escuela Albergue N° 4-207",[["Alejandra Patricia Soria","Directora","alejandrasoria2@gmail.com"],["Fanny Evangelina Villegas","Docente","fanu76@gmail.com"],["Mariana Sonia Lescano","Profesora de Turismo","marianalescano72@gmail.com"],["Fernando Gastón Rajido","Profesor de Turismo","rajidof@gmail.com"],["Andrea De Versi","Docente","amdeversi@mendoza.edu.ar"],["Adriana Estefanía De La Fuente","Equipo de trabajo","estefania.dlf1992@gmail.com"],["Alba Vega D´Andrea","Equipo de trabajo"]])}
         ${card("fad","Facultad de Artes y Diseño","UNCuyo",[["Mariana Gordillo","Docente · Métodos de Diseño","mariangordillo@gm.fad.uncu.edu.ar"],["Guillermo Lago","Docente · Métodos de Diseño","guillermolagounc@gmail.com"]])}
         ${card("mun","Municipalidad de Lavalle","Centro Verde",[["Claudia Benitez","","clau.ben2380@gmail.com"]])}
         ${card("hu","Hospital Universitario","UNCuyo · Equipo de Salud Mental",[["Lic. Yanina Noemi Roslan Angeloni","Trabajo Social"],["Lic. María Laura Rodríguez","Psicología"],["Lic. María Florencia González Mendoza","Psicología Infantojuvenil"],["Lic. Cecilia Lis Torres","Trabajo Social"],["Nicolena Andrioli Vazquez","Apoyo académico","academica@hospital.uncu.edu.ar"]])}
@@ -2777,7 +2693,7 @@ function cosInit(){
 /* ---------- Imágenes de Trabajo en la Escuela (capturas del video de la Feria Makers) ---------- */
 const TRABAJO_IMG = {"feria_mesa": "img/web/trabajo_feria_mesa.jpg", "shampoo": "img/web/trabajo_shampoo.jpg", "jabones": "img/web/trabajo_jabones.jpg", "elaborando": "img/web/trabajo_elaborando.jpg", "aula": "img/web/trabajo_aula.jpg", "cartel_renacer": "img/web/trabajo_cartel_renacer.jpg", "mapa_circuito": "img/web/trabajo_mapa_circuito.jpg", "sendero": "img/web/trabajo_sendero.jpg", "trabajo_circuito": "img/web/trabajo_trabajo_circuito.jpg", "flor_jarilla": "img/web/trabajo_flor_jarilla.jpg", "poster_feria": "img/web/trabajo_poster_feria.jpg", "poster_jornada": "img/web/trabajo_poster_jornada.jpg"};
 const PSE27_IMG = {"reunion": "img/web/pse27_reunion.jpg", "jornada": "img/web/pse27_jornada.jpg", "equipo": "img/web/pse27_equipo.jpg", "cosmos": "img/web/pse27_cosmos.jpg"};
-const COMUN = ["inicio","escuela","sig","proyectos","proyecto","metodo","conclusiones","propuestas","aportes","emprende","contacto","trabajo","salud"];
+const COMUN = ["inicio","escuela","sig","proyectos","conclusiones","propuestas","aportes","emprende","contacto","trabajo","salud"];
 let proy = "cosmetica", tab = "inicio", sub = null;
 
 /* Índice de documentación de cada proyecto: [clave, título, subítems opcionales] */
@@ -4489,7 +4405,7 @@ render();
   const docs=(pr,items)=>items.map(([k,t,h])=>`<li><a href="#" data-go="${dg(pr,k)}">${t}</a>${h?`<ul>${h.map(([k2,t2])=>li(dg(pr,k2),t2)).join("")}</ul>`:""}</li>`).join("");
   panel.innerHTML=`<div class="pm-cab"><span>Menú</span><button type="button" class="pm-cerrar" aria-label="Cerrar menú">Cerrar ✕</button></div><div class="cols">
     <div class="c-sitio"><h3>El sitio</h3><ul>
-      ${li("inicio||","Inicio")}${li("escuela||","La Escuela")}<li><a href="#" data-go="proyectos||">Aportes</a><ul><li><span class="pm-fac">Escuela Raíces Huarpes</span></li>${li("trabajo||","Trabajo en la Escuela")}<li><span class="pm-fac">Facultad de Ingeniería</span></li>${li("detalle|turismo|","Gestión de la Calidad · Turismo")}${li("detalle|cosmetica|","Gestión de la Calidad · Cosmética")}${li("emprende||","Emprendedorismo e Innovación")}<li><span class="pm-fac">Facultad de Artes y Diseño</span></li>${li("aportes||","Métodos de Diseño")}<li><span class="pm-fac">Hospital Universitario</span></li>${li("salud||","Salud Mental")}</ul></li>${li("sig||","Sistema Integrado de Gestión")}${li("galeria||","Galería")}${li("conclusiones||","Conclusiones")}${li("propuestas||","Propuestas y directrices")}${li("contacto||","Equipo y contacto")}
+      ${li("inicio||","Inicio")}${li("escuela||","La Escuela")}<li><a href="#" data-go="proyectos||">Aportes</a><ul><li><span class="pm-fac">Escuela Raíces Huarpes</span></li>${li("trabajo||","Trabajo en la Escuela")}<li><span class="pm-fac">Facultad de Ingeniería</span></li>${li("detalle|turismo|","Gestión de la Calidad · Turismo")}${li("detalle|cosmetica|","Gestión de la Calidad · Cosmética")}${li("emprende||","Emprendedorismo e Innovación")}<li><span class="pm-fac">Facultad de Artes y Diseño</span></li>${li("aportes||","Métodos de Diseño")}<li><span class="pm-fac">Hospital Universitario</span></li>${li("salud||","Bienestar emocional")}</ul></li>${li("sig||","Sistema Integrado de Gestión")}${li("galeria||","Galería")}${li("conclusiones||","Conclusiones")}${li("propuestas||","Propuestas y directrices")}${li("contacto||","Equipo y contacto")}
     </ul></div>
     <div class="c-cos"><h3>Gestión de la Calidad · Cosmética Natural de Jarilla</h3><ul>
       ${li("detalle|cosmetica|","Descripción del proyecto","principal")}${docs("cosmetica",INDICE)}
