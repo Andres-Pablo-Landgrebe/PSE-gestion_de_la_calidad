@@ -207,6 +207,9 @@
   .eq-card.eq-ancha ul{columns:2 240px;column-gap:28px}
   .eq-card.eq-ancha li{break-inside:avoid}
   .eq-card.eq-ancha li:nth-child(5){border-top:0}
+  .eq-card.eq-ancha:not(.eq-alumnos) ul{columns:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;overflow:hidden}
+  .eq-card.eq-ancha:not(.eq-alumnos) li,.eq-card.eq-ancha:not(.eq-alumnos) li:nth-child(5),.eq-card.eq-ancha:not(.eq-alumnos) li:first-child{border-top:1px solid var(--linea,#f0ebe1);margin-top:-1px;padding:8px 0}
+  @media(max-width:640px){.eq-card.eq-ancha:not(.eq-alumnos) ul{grid-template-columns:1fr}}
   .eq-card.eq-alumnos ul{columns:4 170px;column-gap:24px}
   .eq-card.eq-alumnos li,.eq-card.eq-alumnos li:nth-child(5){border-top:0;padding:4px 0}
   .eq-card.mun{--c:#3c7a5a;--co:#285640}
@@ -574,7 +577,7 @@
   .half h2{font-size:clamp(26px,3.2vw,38px);margin:0;line-height:1.15}
   .half p{font-size:17px;max-width:460px;margin:0}
   .split.uno .half p{max-width:none}
-  .half .etq{font-family:Montserrat,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .half .etq{font-family:Montserrat,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:.01em}
   .half.tur{background:linear-gradient(155deg,#ffe8cd 0%,#ffd19b 100%);color:#4a2500}
   .half.tur h2,.half.tur .etq{color:#8a4500}
   .half.cos{background:linear-gradient(155deg,#f4fbe3 0%,#BFE878 100%);color:#27360f}
@@ -1068,7 +1071,7 @@
   .ap-carpeta.boc{--c:#B8730F} .ap-carpeta.eti{--c:#6A9624} .ap-carpeta.moc{--c:#2e5d8a}
   .ap-cab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
   .ap-cab h2{margin:0;font-size:22px}
-  .ap-cab .ap-n{font:700 12px Montserrat,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#6b6358;background:#f3efe6;border-radius:12px;padding:3px 10px}
+  .ap-cab .ap-n{font:700 13px Montserrat,Arial,sans-serif;letter-spacing:0;color:#5f584d;background:#f3efe6;border-radius:12px;padding:3px 10px}
   .ap-carpeta > p{margin:0 0 14px;color:#3a352d;line-height:1.55}
   .ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
   .ap-grid.dos{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
@@ -1089,7 +1092,7 @@
   @media(max-width:760px){#contenido .ap-pasos,.ap-mock{grid-template-columns:1fr}.ap-grid a{height:200px}}
 
   /* ---- Aportes por asignatura ---- */
-  nav .dd-menu .dd-grupo{display:block;padding:10px 18px 4px;font:700 11px Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a7266}
+  nav .dd-menu .dd-grupo{display:block;padding:10px 18px 4px;font:700 12.5px Montserrat,Arial,sans-serif;letter-spacing:0;color:#5f584d}
   nav .dd-menu button[data-go="emprende||"]::before{background:#A4532E}
   nav .dd-menu button[data-go="aportes||"]::before{background:#C9A227}
   nav .dd-menu button[data-go="trabajo||"]::before{background:#2a8a84}
@@ -1100,10 +1103,26 @@
   nav .dd-menu button[data-go="aportes||"]:hover{background:#faf1d2;color:#6e5510;border-left-color:#C9A227}
   .asig-intro{margin:-2px 0 6px;color:#4a443b}
   .puertas.tres{grid-template-columns:repeat(3,1fr)}
-  .puerta .fac{font:700 11.5px Montserrat,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7a7266;margin-bottom:4px}
+  .puerta .fac{font:700 13.5px Montserrat,Arial,sans-serif;letter-spacing:0;color:#5f584d;margin-bottom:4px}
   .puerta.gc{--c:#2e5d8a;--co:#1d3f61} .puerta.emp{--c:#A4532E;--co:#7a3a1d} .puerta.fad{--c:#C9A227;--co:#6e5510}
+  .pie{background:#1f2a33;color:rgba(255,255,255,.86);margin-top:56px;padding:40px 24px 18px}
+  .pie-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+  .pie b{display:block;color:#fff;font:700 16px Montserrat,Arial,sans-serif;margin-bottom:10px}
+  .pie b.pie-tit{font:800 22px Archivo,Arial,sans-serif;font-stretch:108%}
+  .pie p{margin:0 0 8px;line-height:1.55;font-size:15px;max-width:420px}
+  .pie ul{list-style:none;margin:0;padding:0}
+  .pie li{margin:0 0 7px}
+  .pie a,.pie button{color:rgba(255,255,255,.86);font:inherit;font-size:15px;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;text-align:left}
+  .pie a:hover,.pie button:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .pie a:focus-visible,.pie button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .pie-fin{max-width:1180px!important;text-align:left;margin:30px auto 0!important;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);font-size:14px!important;color:rgba(255,255,255,.75)}
+  @media(max-width:760px){.pie-in{grid-template-columns:1fr;gap:22px}}
+  @media print{.pie{display:none}}
   .puerta .doble{display:grid;grid-template-columns:1fr 1fr;gap:2px}
   .puerta .doble img{height:190px}
+  .puertas.tres .puerta img,.puertas.tres .puerta .doble img{height:240px}
+  .puertas.tres .puerta .doble{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:4px;height:240px;background:#fff}
+  .puertas.tres .puerta .doble img{height:100%;min-height:0}
   .puerta .mini{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
   .puerta .mini .ver{margin-top:0;border:0;cursor:pointer;font-family:inherit}
   .puerta .mini .ver[data-go*="cosmetica"]{background:#4A6B1F} .puerta .mini .ver[data-go*="turismo"]{background:#8a4500}
@@ -1155,7 +1174,7 @@
   .half.fad h2,.half.fad .etq{color:#6e5510}
   .half.fad .ver{background:#6e5510}
   .half.fad .ver:hover{background:#fff;color:#6e5510;border-color:#6e5510;transform:translateY(-2px);box-shadow:0 6px 14px rgba(110,85,16,.25)}
-  #panel-menu .pm-fac{display:block;padding:8px 8px 2px;font:700 11px Montserrat,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7a7266}
+  #panel-menu .pm-fac{display:block;padding:8px 8px 2px;font:700 12.5px Montserrat,Arial,sans-serif;letter-spacing:0;color:#5f584d}
   @media(max-width:1000px){.split.tres-col{grid-template-columns:1fr}}
   .tag.fad-tag{background:#faf1d2;color:#6e5510}
   /* ---- Emprendedorismo e Innovación ---- */
@@ -1166,6 +1185,7 @@
   .emp-intro{background:#f6e3d9;border-left:6px solid #A4532E;border-radius:8px;padding:14px 18px;font-size:17px;color:#3d2416}
   .emp-intro p{margin:0}
   #contenido .emp-hechos,#contenido .emp-mercado{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  #contenido .emp-hechos{grid-template-columns:repeat(3,1fr)}
   .emp-hechos div,.emp-mercado div{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
   .emp-hechos b,.emp-mercado b{color:#7a3a1d;font-size:17px}
   .emp-hechos span,.emp-mercado span{color:#4a443b;line-height:1.5}
@@ -1179,7 +1199,7 @@
   .emp-nota{color:#4a443b;line-height:1.55;margin:0}
   #contenido .emp-fines{margin:0;padding-left:22px;display:grid;gap:12px;line-height:1.55}
   .emp-fines b{color:#7a3a1d}
-  #contenido .emp-pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  #contenido .emp-pasos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
   .emp-pasos div{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;font-weight:600;color:#3a352d;line-height:1.4}
   .emp-pasos span{flex:0 0 32px;height:32px;border-radius:50%;background:#A4532E;color:#fff;font:700 15px/32px Montserrat,Arial,sans-serif;text-align:center}
   .emp-cierre{background:#3d2416;color:#f6ece2;border-radius:10px;padding:18px 20px;margin-top:18px;font-size:17px}
@@ -1197,7 +1217,7 @@
   .emp-pitch b{color:#3a352d;font-size:15px}
   .emp-pitch span{color:#5a524a;font-size:14px}
   .emp-equipo{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:26px 0 8px;padding:16px 20px;border-radius:10px;background:#f6e3d9;border-left:6px solid #A4532E}
-  .emp-equipo .fac,.ap-equipo .fac{display:block;font:700 11.5px Montserrat,Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#6b6358}
+  .emp-equipo .fac,.ap-equipo .fac{display:block;font:700 13.5px Montserrat,Arial,sans-serif;letter-spacing:0;color:#5f584d}
   .emp-equipo b{font-size:18px;color:#7a3a1d}
   #contenido .emp-equipo ul{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
   .emp-equipo li{background:#fff;border-radius:16px;padding:6px 14px;font-weight:600;color:#3a352d}
@@ -1299,6 +1319,37 @@
 </nav>
 
 <main id="contenido"></main>
+
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <b class="pie-tit">Emprender e Innovar</b>
+      <p>Práctica Socio Educativa 2026 de la Universidad Nacional de Cuyo con la Escuela Albergue Raíces Huarpes N° 4-207.</p>
+      <p>Paraje San José, Lavalle, Mendoza.</p>
+    </div>
+    <div class="pie-col">
+      <b>Instituciones</b>
+      <ul>
+        <li><a href="https://www.uncuyo.edu.ar/" target="_blank" rel="noopener">Universidad Nacional de Cuyo</a></li>
+        <li><a href="https://ingenieria.uncuyo.edu.ar/" target="_blank" rel="noopener">Facultad de Ingeniería</a></li>
+        <li><a href="https://fad.uncuyo.edu.ar/" target="_blank" rel="noopener">Facultad de Artes y Diseño</a></li>
+        <li><a href="https://hospital.uncuyo.edu.ar/" target="_blank" rel="noopener">Hospital Universitario</a></li>
+        <li><a href="https://www.lavallemendoza.gob.ar/" target="_blank" rel="noopener">Municipalidad de Lavalle</a></li>
+      </ul>
+    </div>
+    <div class="pie-col">
+      <b>En este sitio</b>
+      <ul>
+        <li><button type="button" data-go="inicio||">Inicio</button></li>
+        <li><button type="button" data-go="proyectos||">Aportes</button></li>
+        <li><button type="button" data-go="conclusiones||">Conclusiones</button></li>
+        <li><button type="button" data-go="propuestas||">Propuestas</button></li>
+        <li><button type="button" data-go="contacto||">Equipo y contacto</button></li>
+      </ul>
+    </div>
+  </div>
+  <p class="pie-fin">Informe final · diciembre de 2026</p>
+</footer>
 
 <script>
 /* ---------- Logo: abstracción del mural (tejido de colores + cerros) ---------- */
@@ -2206,7 +2257,6 @@ const TABS = {
       <div class="emp-hechos">
         <div><b>Validación con Design Thinking</b><span>Mapa de Experiencia de Usuario y el Storyboard «De la tierra a tus manos, y de vuelta a la tierra».</span></div>
         <div><b>Modelo de negocio</b><span>Modelo de negocio completo de la línea de productos.</span></div>
-        <div><b>Marco legal y propiedad intelectual</b><span>Registro de marca ante el INPI, secreto comercial para las fórmulas, diseño industrial para los envases y la figura de SAS.</span></div>
         <div><b>Presentación</b><span>Presentación de 7 minutos para inversores y aliados.</span></div>
       </div>
 
@@ -2257,7 +2307,8 @@ const TABS = {
       <div class="emp-pasos">
         <div><span>1</span>Desarrollar, validar y estabilizar las formulaciones de jarilla, con sus pruebas de seguridad</div>
         <div><span>2</span>Prototipar los envases de arcilla y probar su impermeabilización y compatibilidad</div>
-        <div><span>3</span>Preparar la producción y la comercialización</div>
+        <div><span>3</span>Proteger el proyecto: registrar la marca ante el INPI, resguardar las fórmulas como secreto comercial, registrar el diseño de los envases y evaluar la figura de SAS</div>
+        <div><span>4</span>Preparar la producción y la comercialización</div>
       </div>
       <p class="emp-cierre"><b>Buscamos inversores y aliados</b>, como programas de incubación o apoyo municipal, para pasar de la propuesta a los primeros productos seguros y comercializables. Un principio central: la comunidad tiene que seguir siendo protagonista del proceso y del valor que se genere.</p>
 
